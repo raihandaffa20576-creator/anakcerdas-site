@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnakCerdas - Fun Educational Printables for Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header Styles */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #fed7aa;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #fb923c, #f97316);
+            color: white;
+            box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #f97316, #ea580c);
+            box-shadow: 0 6px 16px rgba(251, 146, 60, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            border-radius: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(255, 237, 213, 0.5), rgba(254, 252, 247, 0.5));
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 4xl;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            color: #ea580c;
+            margin-bottom: 1rem;
+        }
+
+        .hero .description {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 42rem;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .trust-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+        }
+
+        .trust-avatars {
+            display: flex;
+            margin-left: -0.25rem;
+        }
+
+        .trust-avatar {
+            width: 2rem;
+            height: 2rem;
+            background: #fb923c;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-left: -0.25rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-white {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .section-cream {
+            background: linear-gradient(135deg, #fff7ed, #fefcf7);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        /* Product Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover .product-title {
+            color: #ea580c;
+        }
+
+        .product-description {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-badge {
+            background: #fed7aa;
+            color: #c2410c;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1);
+        }
+
+        .benefit-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .benefit-card:hover .benefit-title {
+            color: #ea580c;
+        }
+
+        .benefit-description {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* CTA Section */
+        .cta-card {
+            background: linear-gradient(135deg, #fed7aa, #fefcf7);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .cta-icon {
+            color: #f97316;
+            font-size: 1.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e293b;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 28rem;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .footer-logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .footer-description {
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .footer-copyright {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* Icons */
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            display: inline-block;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .hero-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .cta-features {
+                flex-wrap: nowrap;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                padding: 0 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .cta-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">✨</div>
+                    <span class="logo-text">AnakCerdas</span>
+                </div>
+                <a href="https://lynk.id/anakcerdas" target="_blank" class="btn btn-primary">
+                    Shop Now
+                    <span class="icon">🔗</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to AnakCerdas</h1>
+                <p class="subtitle">Fun & Educational Printables for Little Learners</p>
+                <p class="description">
+                    Discover bilingual learning materials designed to spark creativity and boost your 
+                    child's development. Perfect for children aged 3-6!
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary btn-lg">
+                        Browse Products
+                        <span class="icon">→</span>
+                    </a>
+                    <div class="trust-indicator">
+                        <div class="trust-avatars">
+                            <div class="trust-avatar"></div>
+                            <div class="trust-avatar"></div>
+                            <div class="trust-avatar"></div>
+                        </div>
+                        <span>Trusted by 1000+ parents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="section section-white">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-description">
+                    Discover our most popular educational materials designed to make learning fun 
+                    and engaging for your little ones.
+                </p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop&auto=format" 
+                         alt="Cute Animal Coloring Book" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-title">Cute Animal Coloring Book</h3>
+                        <p class="product-description">
+                            20 bilingual coloring pages (English–Indonesian), fun and educational for little ones.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge">20 coloring pages</span>
+                            <span class="feature-badge">Bilingual content</span>
+                            <span class="feature-badge">Animal themes</span>
+                            <span class="feature-badge">Perfect for ages 3-6</span>
+                        </div>
+                        <a href="https://lynk.id/anakcerdas" target="_blank" class="btn btn-primary" style="width: 100%;">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop&auto=format" 
+                         alt="Letters & Numbers Worksheet" class="product-image">
+                    <div class="product-content">
+                        <h3 class="product-title">Letters & Numbers Worksheet</h3>
+                        <p class="product-description">
+                            Tracing A–Z and 1–20, perfect for preschoolers to learn writing skills.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature-badge">A-Z letter tracing</span>
+                            <span class="feature-badge">Numbers 1-20</span>
+                            <span class="feature-badge">Fine motor skills</span>
+                            <span class="feature-badge">Preschool ready</span>
+                        </div>
+                        <a href="https://lynk.id/anakcerdas" target="_blank" class="btn btn-primary" style="width: 100%;">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose AnakCerdas -->
+    <section class="section section-cream">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose AnakCerdas?</h2>
+                <p class="section-description">
+                    We're committed to providing high-quality, accessible educational materials that 
+                    support your child's learning journey.
+                </p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏠</div>
+                    <h3 class="benefit-title">Printable at Home</h3>
+                    <p class="benefit-description">Instant download and print from your home printer</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <h3 class="benefit-title">Bilingual Learning</h3>
+                    <p class="benefit-description">English and Indonesian content for diverse education</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3 class="benefit-title">Affordable</h3>
+                    <p class="benefit-description">Quality educational materials at budget-friendly prices</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">❤️</div>
+                    <h3 class="benefit-title">Kid-Designed</h3>
+                    <p class="benefit-description">Created specifically for children aged 3-6 years</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-card">
+                <h2 class="section-title" style="margin-bottom: 1rem;">Ready to Get Started?</h2>
+                <p class="section-description" style="margin-bottom: 2rem;">
+                    Visit our store to browse our complete collection of educational printables and 
+                    start your child's learning adventure today!
+                </p>
+                
+                <a href="https://lynk.id/anakcerdas" target="_blank" class="btn btn-primary btn-lg">
+                    Visit Our Store
+                    <span class="icon">🔗</span>
+                </a>
+                
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <span class="cta-icon">⬇️</span>
+                        <span>Instant Download</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="cta-icon">⭐</span>
+                        <span>Quality Guaranteed</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="cta-icon">👥</span>
+                        <span>Parent Approved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">✨</div>
+                    <span class="footer-logo-text">AnakCerdas</span>
+                </div>
+                
+                <p class="footer-description">
+                    Empowering young minds through fun, educational, and bilingual learning materials.
+                </p>
+                
+                <div class="footer-copyright">
+                    © 2025 AnakCerdas. All rights reserved. Made with ❤️ for little learners.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
